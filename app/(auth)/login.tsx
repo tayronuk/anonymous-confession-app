@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import {
-  Alert,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -14,6 +13,7 @@ import { AppInput } from '@/components/ui/AppInput';
 import { AppText } from '@/components/ui/AppText';
 import { Colors, Spacing } from '@/constants/app-theme';
 import { signIn, signUp } from '@/lib/supabase/auth';
+import { notify } from '@/lib/utils/notify';
 
 export default function LoginScreen() {
   const [mode, setMode] = useState<'login' | 'signup'>('login');
@@ -23,19 +23,22 @@ export default function LoginScreen() {
 
   const handleSubmit = async () => {
     if (!email.trim() || !password.trim()) {
-      Alert.alert('Missing fields', 'Email and password are required.');
+      notify('Missing fields', 'Email and password are required.');
       return;
     }
 
     setLoading(true);
     const action = mode === 'login' ? signIn : signUp;
-    const { error } = await action(email.trim(), password);
+    const { error, needsConfirmation } = await action(email.trim(), password);
     setLoading(false);
 
     if (error) {
-      Alert.alert('Authentication failed', error);
+      notify('Authentication failed', error);
+    } else if (needsConfirmation) {
+      notify('Check your email', 'Open the link we sent you, then sign in.');
+      setMode('login');
     } else if (mode === 'signup') {
-      Alert.alert('Welcome', 'Your account has been created.');
+      notify('Welcome', 'Your account has been created.');
     }
   };
 

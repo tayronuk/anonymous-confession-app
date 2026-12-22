@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import {
-  Alert,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -15,6 +14,7 @@ import { AppText } from '@/components/ui/AppText';
 import { Colors, Radius, Spacing } from '@/constants/app-theme';
 import { useAuth } from '@/context/AuthContext';
 import { createPost } from '@/lib/supabase/posts';
+import { notify } from '@/lib/utils/notify';
 
 const LOCATION_PRESETS = ['Library', 'Campus Gate', 'Rooftop', 'Café', 'Park'];
 
@@ -27,7 +27,7 @@ export default function CreatePostScreen() {
   const handleSubmit = async () => {
     if (!session?.user?.id) return;
     if (!content.trim()) {
-      Alert.alert('Empty post', 'Write something before posting.');
+      notify('Empty post', 'Write something before posting.');
       return;
     }
 
@@ -40,11 +40,11 @@ export default function CreatePostScreen() {
     setLoading(false);
 
     if (error) {
-      Alert.alert('Could not post', error);
+      notify('Could not post', error);
     } else {
       setContent('');
       setLocationTag('');
-      Alert.alert('Posted', 'Your confession is live for 24 hours.');
+      notify('Posted', 'Your confession is live for 24 hours.');
     }
   };
 

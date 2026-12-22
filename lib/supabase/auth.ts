@@ -2,12 +2,14 @@ import { supabase } from './client';
 
 export interface AuthResult {
   error: string | null;
+  /** True after sign-up when Supabase wants the email confirmed before the first sign-in. */
+  needsConfirmation?: boolean;
 }
 
 /** Sign up with email/password. Profile + codename created via DB trigger. */
 export async function signUp(email: string, password: string): Promise<AuthResult> {
-  const { error } = await supabase.auth.signUp({ email, password });
-  return { error: error?.message ?? null };
+  const { data, error } = await supabase.auth.signUp({ email, password });
+  return { error: error?.message ?? null, needsConfirmation: !error && !data.session };
 }
 
 /** Sign in with email/password. */

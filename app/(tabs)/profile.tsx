@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Alert, ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Avatar } from '@/components/Avatar';
@@ -12,6 +12,7 @@ import { useAuth } from '@/context/AuthContext';
 import { signOut } from '@/lib/supabase/auth';
 import { updateProfile } from '@/lib/supabase/profiles';
 import { getNextRank, getRankFromKarma } from '@/lib/utils/rank';
+import { notify } from '@/lib/utils/notify';
 
 export default function ProfileScreen() {
   const { profile, refreshProfile } = useAuth();
@@ -33,7 +34,7 @@ export default function ProfileScreen() {
     setSaving(false);
 
     if (error) {
-      Alert.alert('Could not save', error);
+      notify('Could not save', error);
     } else {
       setEditing(false);
       await refreshProfile();
@@ -42,7 +43,7 @@ export default function ProfileScreen() {
 
   const handleSignOut = async () => {
     const { error } = await signOut();
-    if (error) Alert.alert('Error', error);
+    if (error) notify('Error', error);
   };
 
   if (!profile) {
