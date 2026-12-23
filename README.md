@@ -1,5 +1,7 @@
 # Anonymous Confession App (Itiraf)
 
+[Türkçe](README.tr.md)
+
 An anonymous confession app for Android, iOS and the web. Posts disappear after 24 hours. Built with React Native (Expo), TypeScript and Supabase.
 
 "İtiraf" means "confession" in Turkish. The interface is in English.
