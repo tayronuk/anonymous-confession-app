@@ -1,4 +1,4 @@
-# Itiraf
+# Anonymous Confession App (Itiraf)
 
 An anonymous confession app for Android, iOS and the web. Posts disappear after 24 hours. Built with React Native (Expo), TypeScript and Supabase.
 
@@ -24,8 +24,8 @@ You need Node.js 20 or newer and a free [Supabase](https://supabase.com) project
 
 1. Install it:
    ```bash
-   git clone https://github.com/tayronuk/itiraf-app.git
-   cd itiraf-app
+   git clone https://github.com/tayronuk/anonymous-confession-app.git
+   cd anonymous-confession-app
    npm install
    ```
 2. Open the SQL editor in Supabase and run `lib/supabase/schema.sql`.
